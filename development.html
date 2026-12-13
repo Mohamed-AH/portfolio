@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+(function(){var p=localStorage.getItem('mah-theme')||'system';
+var r=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;
+document.documentElement.setAttribute('data-theme',r);})();
+</script>
+<title>Learning and AI work · Mohamed Abdul Hameed</title>
+<meta name="description" content="What I have learned in software and AI since 2022, a small automation I built for my own work-order entry, and where I would be glad to help with AI work inside the company.">
+<meta name="theme-color" content="#211d1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f4f0" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23211d1a'/><text x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='700' fill='%23e8763f' text-anchor='middle'>M</text></svg>">
+<link rel="stylesheet" href="style.css">
+<style>
+  .dv-list{margin-top:14px;display:flex;flex-direction:column;gap:12px;max-width:68ch}
+  .dv-list li{font-size:16px;line-height:1.65;color:var(--muted);padding-left:16px;border-left:2px solid var(--border-strong)}
+  .dv-list b{color:var(--text);font-weight:600}
+  .dv-list a{color:var(--text);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px}
+  .dv-list a:hover{color:var(--accent)}
+  .dv-certs{margin-top:16px;border-top:1px solid var(--border)}
+  .dv-certs li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .dv-certs .n{color:var(--text);font-weight:500}
+  .dv-certs .o{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+  .dv-certs a{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent)}
+  .dv-note{margin-top:22px;padding:14px 16px;border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--surface)}
+  .dv-note p{margin-top:0}
+  .doc-stats{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:520px){.doc-stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a href="#main" data-skip="1">Skip to content</a>
+
+<div class="doc-wrap">
+  <nav class="doc-top" aria-label="Page">
+    <span class="doc-brand">Mohamed<span style="color:var(--accent)">.AH</span></span>
+    <span class="doc-back">Learning and AI work</span>
+  </nav>
+
+  <main id="main">
+    <p class="doc-eyebrow">For colleagues at BT Applied Technology</p>
+    <h1 class="doc-h1">Mohamed Abdul Hameed</h1>
+    <p class="doc-lead">I have worked in construction operations at BT Applied Technology since 2011, mostly around the Oracle JD Edwards work-order process. Since 2022 I have been learning software development in my own time. I would be glad to help with the company's AI work wherever it is useful, and this page gathers what I have learned and built so far.</p>
+
+    <ul class="doc-stats">
+      <li><b>2011</b><span>joined BT Applied Technology</span></li>
+      <li><b>2022</b><span>started learning to code</span></li>
+      <li><b>4</b><span>certifications, incl. OCI Generative AI</span></li>
+    </ul>
+
+    <h2 class="doc-h2">At work: a helper for work-order entry</h2>
+    <p>A large part of my day-to-day work is entering work orders into JD Edwards from document packets: BOQs, material submittals and supplier paperwork. In 2024 I began building a small tool to take the repetitive typing out of that step for the orders I handle.</p>
+    <p>In short, an AI step reads each document and pulls out the fields. The tool maps those fields to JD Edwards and fills in the same screens I would otherwise fill in by hand, under my own user access. Each stage checks its input, retries when a screen is slow, and keeps a log. When it is unsure about a value, it leaves it for a person to check rather than guessing.</p>
+
+    <div class="doc-figure">
+      <svg viewBox="0 0 720 190" width="100%" role="img" aria-label="Flow: document packets go through an AI extraction step, the fields are mapped to JD Edwards, then the tool fills in the work order, quantities, materials and document filing. Uncertain values go to a person to check." style="display:block;width:100%;height:auto;font-family:'JetBrains Mono',monospace">
+        <defs>
+          <marker id="dv-arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--faint)"></path></marker>
+        </defs>
+        <path d="M150,60 L190,60" style="fill:none;stroke:var(--faint);stroke-width:2" marker-end="url(#dv-arw)"></path>
+        <path d="M330,60 L370,60" style="fill:none;stroke:var(--faint);stroke-width:2" marker-end="url(#dv-arw)"></path>
+        <path d="M486,60 L526,60" style="fill:none;stroke:var(--faint);stroke-width:2" marker-end="url(#dv-arw)"></path>
+        <path d="M261,84 L261,130" style="fill:none;stroke:var(--faint);stroke-width:2;stroke-dasharray:4 4" marker-end="url(#dv-arw)"></path>
+        <rect x="14" y="36" width="136" height="48" rx="6" style="fill:var(--surface);stroke:var(--border-strong)"></rect>
+        <text x="82" y="58" text-anchor="middle" style="fill:var(--text);font-size:14px">Documents</text>
+        <text x="82" y="75" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">PDF packets</text>
+        <rect x="192" y="36" width="138" height="48" rx="6" style="fill:var(--surface);stroke:var(--accent)"></rect>
+        <text x="261" y="58" text-anchor="middle" style="fill:var(--text);font-size:14px">AI extraction</text>
+        <text x="261" y="75" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">read the fields</text>
+        <rect x="192" y="134" width="138" height="40" rx="6" style="fill:none;stroke:var(--border-strong);stroke-dasharray:4 3"></rect>
+        <text x="261" y="159" text-anchor="middle" style="fill:var(--muted);font-size:12px">person checks</text>
+        <rect x="372" y="36" width="114" height="48" rx="6" style="fill:var(--surface);stroke:var(--border-strong)"></rect>
+        <text x="429" y="64" text-anchor="middle" style="fill:var(--text);font-size:13px">Field mapping</text>
+        <rect x="528" y="24" width="178" height="150" rx="8" style="fill:none;stroke:var(--border-strong);stroke-width:1.5"></rect>
+        <text x="617" y="16" text-anchor="middle" style="fill:var(--accent);font-size:12.5px;font-weight:600">JD Edwards screens</text>
+        <text x="540" y="66" style="fill:var(--muted);font-size:12px">› work order</text>
+        <text x="540" y="92" style="fill:var(--muted);font-size:12px">› quantities</text>
+        <text x="540" y="118" style="fill:var(--muted);font-size:12px">› materials</text>
+        <text x="540" y="144" style="fill:var(--muted);font-size:12px">› file documents</text>
+      </svg>
+    </div>
+
+    <p>By my own count from the tool's log, it has handled about 6,800 work orders (as of November 2026), and I estimate it takes around 90% of the manual entry time out of each one. These are my own figures, not an official measurement, and I would be happy to walk through how I counted them.</p>
+    <p>It does the typing only. It does not change who reviews or approves an order, and the checks the team already does stay the same.</p>
+
+    <h3 class="doc-h2" style="font-size:clamp(17px,1.8vw,20px)">What it taught me</h3>
+    <ul class="dv-list">
+      <li><b>Real documents are messy.</b> Scans, stamps and supplier formats vary far more than I expected, so the tool has to be cautious by design.</li>
+      <li><b>A person in the loop matters more than accuracy alone.</b> Knowing when to stop and ask is what makes it safe to use on real orders.</li>
+      <li><b>Small steps are easier to fix.</b> Splitting the work into separate stages means a change in one screen or one document type affects only one part.</li>
+    </ul>
+
+    <h2 class="doc-h2">Learning in my own time</h2>
+    <p>I started with the free 100Devs full-stack program in 2022 and have kept learning through certifications and small projects outside working hours.</p>
+
+    <ul class="dv-certs">
+      <li><span class="n">OCI Generative AI Professional</span><span class="o">Oracle · 2024 · <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=2D72FF046B70B15A50F8E477DF5DF839924BB4119CD6C0B477B544E7389FB09E" target="_blank" rel="noopener noreferrer">verify</a></span></li>
+      <li><span class="n">Certified Kubernetes Administrator (CKA)</span><span class="o">Linux Foundation · 2025 · <a href="https://www.credly.com/badges/1495f4cc-1398-4256-9fb1-5dbeb3e41852/public_url" target="_blank" rel="noopener noreferrer">verify</a></span></li>
+      <li><span class="n">OCI Migration Architect Professional</span><span class="o">Oracle · 2025 · <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=60882DCA6E261E11C1AF96FB4957DC07A514F83124F189562B987E46E0A71302" target="_blank" rel="noopener noreferrer">verify</a></span></li>
+      <li><span class="n">OCI Networking Professional</span><span class="o">Oracle · 2025 · <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=1DA1222DD775302EFB41998D698EE56571588BFA23F7896CBBA8FFBF1832431F" target="_blank" rel="noopener noreferrer">verify</a></span></li>
+    </ul>
+
+    <p>Some of the personal projects I have learned from, all unpaid and built on my own time:</p>
+    <ul class="dv-list">
+      <li><b>Lesson libraries for scholars.</b> Arabic-first websites that gather a scholar's lessons from YouTube, Telegram and older sites into one searchable place, for example <a href="https://www.drwasiullah.com/" target="_blank" rel="noopener noreferrer">drwasiullah.com</a> and <a href="https://yaljabri.com/" target="_blank" rel="noopener noreferrer">yaljabri.com</a>. They taught me data cleaning, Arabic search and running sites at almost no cost.</li>
+      <li><b>Packet Auditor.</b> A small experiment that checks a packet of sample documents against a checklist and points to the page for each finding. It uses only public sample files.</li>
+      <li><b>Sourced study guides.</b> Bilingual sites such as <a href="https://imamabdulaziz.com/" target="_blank" rel="noopener noreferrer">imamabdulaziz.com</a>, where every paragraph is traced back to a cited source and checked automatically.</li>
+      <li><b>Adhkar Maker.</b> An offline-ready web app in eight languages, <a href="https://aladhkaar.com/" target="_blank" rel="noopener noreferrer">aladhkaar.com</a>.</li>
+    </ul>
+
+    <h2 class="doc-h2">Where I would be glad to help</h2>
+    <p>These are areas where what I have learned might be useful. Any of them would of course go through the company's IT and data policies and the teams already responsible for them.</p>
+    <ul class="dv-list">
+      <li><b>Reading documents.</b> Other teams that retype data from PDFs may benefit from the same careful approach: extract, check, and leave uncertain values for a person.</li>
+      <li><b>Checking submittals.</b> Comparing a packet against a checklist and pointing to the page where each item is, or noting what seems to be missing.</li>
+      <li><b>Finding answers in our own documents.</b> Search over procedures and specifications that answers with a reference to the source.</li>
+      <li><b>Sharing what I have learned.</b> Short, practical sessions for colleagues who want to start using AI tools carefully in their own work.</li>
+    </ul>
+
+    <div class="dv-note">
+      <p>I know there is a great deal I still have to learn, and I would value the chance to learn it alongside the people already working on this. Thank you for reading.</p>
+    </div>
+  </main>
+
+  <footer class="doc-foot">Mohamed Abdul Hameed · <span data-year="1">2026</span></footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
