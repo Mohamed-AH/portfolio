@@ -15,8 +15,22 @@ document.documentElement.setAttribute('data-theme',r);})();
 <meta name="description" content="How the JDE Work Order Automation system works: a self-built pipeline that takes Oracle JD Edwards work orders from PDF to posted records with Claude-API extraction, five integrated components, and validation/retry/logging at every stage.">
 <meta name="theme-color" content="#211d1a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f4f0" media="(prefers-color-scheme: light)">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23211d1a'/><text x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='700' fill='%23e8763f' text-anchor='middle'>M</text></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://mohamed-ah.pages.dev/jde">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mohamed-ah.pages.dev/jde">
+<meta property="og:title" content="JDE Work Order Automation: how it works">
+<meta property="og:description" content="A self-built pipeline that takes Oracle JD Edwards work orders from PDF to posted records, with 90% less manual handling time. Architecture write-up by Mohamed Abdul Hameed.">
+<meta property="og:image" content="https://mohamed-ah.pages.dev/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamed Abdul Hameed, Full-Stack Developer and Automation Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JDE Work Order Automation: how it works">
+<meta name="twitter:description" content="A self-built pipeline that takes Oracle JD Edwards work orders from PDF to posted records, with 90% less manual handling time.">
+<meta name="twitter:image" content="https://mohamed-ah.pages.dev/images/og-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a href="#main" data-skip="1">Skip to content</a>
@@ -30,13 +44,13 @@ document.documentElement.setAttribute('data-theme',r);})();
   <main id="main">
     <p class="doc-eyebrow">Flagship · Production automation · walkthrough</p>
     <h1 class="doc-h1">JDE Work Order Automation</h1>
-    <p class="doc-lead">A self-built pipeline that took a manual Oracle JD Edwards work-order process to 90% hands-off — deployed and running in production at BT Applied Technology. This is the write-up; the code is proprietary.</p>
+    <p class="doc-lead">A self-built pipeline that cut the manual handling time of an Oracle JD Edwards work-order process by 90%. It runs in production at BT Applied Technology. This is the write-up; the code is proprietary.</p>
 
     <ul class="doc-stats">
       <li><b>6,800+</b><span>orders processed</span></li>
-      <li><b>90%</b><span>manual time removed</span></li>
+      <li><b>90%</b><span>less manual handling time</span></li>
       <li><b>5</b><span>integrated components</span></li>
-      <li><b>Prod</b><span>running weekly</span></li>
+      <li><b>Weekly</b><span>runs in production</span></li>
     </ul>
 
     <h2 class="doc-h2">The problem</h2>
@@ -85,7 +99,7 @@ document.documentElement.setAttribute('data-theme',r);})();
     <p>Because it drives a real ERP against real inventory, it's built to fail safe. Every stage carries <strong>validation, retry logic, and logging</strong>; the browser automation has explicit error handling so a flaky screen or an unexpected field is caught and retried rather than posting bad data. Low-confidence reads surface for a human instead of guessing.</p>
 
     <h2 class="doc-h2">Results &amp; stack</h2>
-    <p>Since going live it has processed <strong>6,800+ work orders with a 90% reduction in manual handling time</strong>, and it still runs in production week to week. Built with <strong>Python</strong> and <strong>JavaScript</strong> for the pipeline and mapping, <strong>VBScript</strong> and <strong>AutoIt</strong> for desktop/ERP automation, the <strong>Claude API</strong> for extraction, and browser automation to drive JD Edwards.</p>
+    <p>Since going live it has processed <strong>6,800+ work orders with 90% less manual handling time</strong>, and it still runs in production week to week. Built with <strong>Python</strong> and <strong>JavaScript</strong> for the pipeline and mapping, <strong>VBScript</strong> and <strong>AutoIt</strong> for desktop/ERP automation, the <strong>Claude API</strong> for extraction, and browser automation to drive JD Edwards.</p>
     <ul class="doc-tags">
       <li>Python</li><li>JavaScript</li><li>VBScript</li><li>AutoIt</li><li>Claude API</li><li>Browser automation</li><li>Oracle JD Edwards</li>
     </ul>
@@ -101,6 +115,6 @@ document.documentElement.setAttribute('data-theme',r);})();
 
   <footer class="doc-foot">© <span data-year="1">2026</span> Mohamed Abdul Hameed</footer>
 </div>
-<script src="script.js"></script>
+<script src="/script.js"></script>
 </body>
 </html>
