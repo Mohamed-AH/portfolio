@@ -13,7 +13,7 @@ var r=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':
 document.documentElement.setAttribute('data-theme',r);})();
 </script>
 <title>Learning and AI work · Mohamed Abdul Hameed</title>
-<meta name="description" content="What I have learned in software and AI since 2022, a small automation I built for my own work-order entry, and where I would be glad to help with AI work inside the company.">
+<meta name="description" content="What I have learned in software and AI since 2022, small scripts I wrote to help with my own work-order entry, and where I would be glad to help with AI work inside the company.">
 <meta name="theme-color" content="#211d1a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f4f0" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23211d1a'/><text x='16' y='23' font-family='system-ui,sans-serif' font-size='19' font-weight='700' fill='%23e8763f' text-anchor='middle'>M</text></svg>">
@@ -55,46 +55,22 @@ document.documentElement.setAttribute('data-theme',r);})();
       <li><b>4</b><span>certifications, incl. OCI Generative AI</span></li>
     </ul>
 
-    <h2 class="doc-h2">At work: a helper for work-order entry</h2>
-    <p>A large part of my day-to-day work is entering work orders into JD Edwards from document packets: BOQs, material submittals and supplier paperwork. In 2024 I began building a small tool to take the repetitive typing out of that step for the orders I handle.</p>
-    <p>In short, an AI step reads each document and pulls out the fields. The tool maps those fields to JD Edwards and fills in the same screens I would otherwise fill in by hand, under my own user access. Each stage checks its input, retries when a screen is slow, and keeps a log. When it is unsure about a value, it leaves it for a person to check rather than guessing.</p>
-
-    <div class="doc-figure">
-      <svg viewBox="0 0 720 190" width="100%" role="img" aria-label="Flow: document packets go through an AI extraction step, the fields are mapped to JD Edwards, then the tool fills in the work order, quantities, materials and document filing. Uncertain values go to a person to check." style="display:block;width:100%;height:auto;font-family:'JetBrains Mono',monospace">
-        <defs>
-          <marker id="dv-arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--faint)"></path></marker>
-        </defs>
-        <path d="M150,60 L190,60" style="fill:none;stroke:var(--faint);stroke-width:2" marker-end="url(#dv-arw)"></path>
-        <path d="M330,60 L370,60" style="fill:none;stroke:var(--faint);stroke-width:2" marker-end="url(#dv-arw)"></path>
-        <path d="M486,60 L526,60" style="fill:none;stroke:var(--faint);stroke-width:2" marker-end="url(#dv-arw)"></path>
-        <path d="M261,84 L261,130" style="fill:none;stroke:var(--faint);stroke-width:2;stroke-dasharray:4 4" marker-end="url(#dv-arw)"></path>
-        <rect x="14" y="36" width="136" height="48" rx="6" style="fill:var(--surface);stroke:var(--border-strong)"></rect>
-        <text x="82" y="58" text-anchor="middle" style="fill:var(--text);font-size:14px">Documents</text>
-        <text x="82" y="75" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">PDF packets</text>
-        <rect x="192" y="36" width="138" height="48" rx="6" style="fill:var(--surface);stroke:var(--accent)"></rect>
-        <text x="261" y="58" text-anchor="middle" style="fill:var(--text);font-size:14px">AI extraction</text>
-        <text x="261" y="75" text-anchor="middle" style="fill:var(--muted);font-size:10.5px">read the fields</text>
-        <rect x="192" y="134" width="138" height="40" rx="6" style="fill:none;stroke:var(--border-strong);stroke-dasharray:4 3"></rect>
-        <text x="261" y="159" text-anchor="middle" style="fill:var(--muted);font-size:12px">person checks</text>
-        <rect x="372" y="36" width="114" height="48" rx="6" style="fill:var(--surface);stroke:var(--border-strong)"></rect>
-        <text x="429" y="64" text-anchor="middle" style="fill:var(--text);font-size:13px">Field mapping</text>
-        <rect x="528" y="24" width="178" height="150" rx="8" style="fill:none;stroke:var(--border-strong);stroke-width:1.5"></rect>
-        <text x="617" y="16" text-anchor="middle" style="fill:var(--accent);font-size:12.5px;font-weight:600">JD Edwards screens</text>
-        <text x="540" y="66" style="fill:var(--muted);font-size:12px">› work order</text>
-        <text x="540" y="92" style="fill:var(--muted);font-size:12px">› quantities</text>
-        <text x="540" y="118" style="fill:var(--muted);font-size:12px">› materials</text>
-        <text x="540" y="144" style="fill:var(--muted);font-size:12px">› file documents</text>
-      </svg>
-    </div>
-
-    <p>By my own count from the tool's log, it has handled about 6,800 work orders (as of November 2026), and I estimate it takes around 90% of the manual entry time out of each one. These are my own figures, not an official measurement, and I would be happy to walk through how I counted them.</p>
-    <p>It does the typing only. It does not change who reviews or approves an order, and the checks the team already does stay the same.</p>
+    <h2 class="doc-h2">At work: small scripts for work-order entry</h2>
+    <p>A large part of my day-to-day work is entering work orders into JD Edwards. Many of the steps repeat the same fields from one order to the next, which takes time and makes typing mistakes easy.</p>
+    <p>To help with that, I wrote a few small scripts that run in the browser console on the JD Edwards web screens I already use. I start each one myself, under my own user access, and it fills in the repetitive fields for one step:</p>
+    <ul class="dv-list">
+      <li><b>Work-order creation.</b> Filling in the standard header fields.</li>
+      <li><b>Parts entry.</b> Entering the parts list for the order.</li>
+      <li><b>Issue.</b> Issuing the parts against the order.</li>
+      <li><b>Uploads.</b> Attaching the supporting documents.</li>
+    </ul>
+    <p>The aim is simply to save time and reduce entry errors. The scripts don't change any process, review or approval, and I check each screen as I would after entering it by hand.</p>
 
     <h3 class="doc-h2" style="font-size:clamp(17px,1.8vw,20px)">What it taught me</h3>
     <ul class="dv-list">
-      <li><b>Real documents are messy.</b> Scans, stamps and supplier formats vary far more than I expected, so the tool has to be cautious by design.</li>
-      <li><b>A person in the loop matters more than accuracy alone.</b> Knowing when to stop and ask is what makes it safe to use on real orders.</li>
-      <li><b>Small steps are easier to fix.</b> Splitting the work into separate stages means a change in one screen or one document type affects only one part.</li>
+      <li><b>Start with the repetitive part.</b> The steps that are tedious by hand are often the easiest to make more reliable.</li>
+      <li><b>Keep a person in charge.</b> Running each step myself and checking the result keeps the work safe and easy to follow.</li>
+      <li><b>Small pieces are easier to fix.</b> One script per step means a change on one screen affects only one script.</li>
     </ul>
 
     <h2 class="doc-h2">Learning in my own time</h2>
@@ -118,7 +94,7 @@ document.documentElement.setAttribute('data-theme',r);})();
     <h2 class="doc-h2">Where I would be glad to help</h2>
     <p>These are areas where what I have learned might be useful. Any of them would of course go through the company's IT and data policies and the teams already responsible for them.</p>
     <ul class="dv-list">
-      <li><b>Reading documents.</b> Other teams that retype data from PDFs may benefit from the same careful approach: extract, check, and leave uncertain values for a person.</li>
+      <li><b>Reducing repetitive entry.</b> Other teams that retype the same data into our systems may benefit from small, careful helpers like the ones above.</li>
       <li><b>Checking submittals.</b> Comparing a packet against a checklist and pointing to the page where each item is, or noting what seems to be missing.</li>
       <li><b>Finding answers in our own documents.</b> Search over procedures and specifications that answers with a reference to the source.</li>
       <li><b>Sharing what I have learned.</b> Short, practical sessions for colleagues who want to start using AI tools carefully in their own work.</li>
