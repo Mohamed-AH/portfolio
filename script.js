@@ -18,6 +18,15 @@
       b.style.background = on ? 'var(--accent)' : 'transparent';
       b.style.color = on ? 'var(--accent-ink)' : 'var(--muted)';
     }
+
+    // Phones: one button that shows the current choice and cycles through them
+    var cyc = document.querySelector('[data-theme-cycle]');
+    var src = document.querySelector('[data-theme-opt="' + pref + '"] svg');
+    if (cyc && src) {
+      cyc.innerHTML = src.outerHTML;
+      var names = { system: 'match system', light: 'light', dark: 'dark' };
+      cyc.setAttribute('aria-label', 'Color theme: ' + names[pref] + '. Tap to change.');
+    }
   }
 
   function setPref(p) {
@@ -27,8 +36,14 @@
   }
 
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-action], [data-theme-opt]');
+    var el = e.target.closest('[data-action], [data-theme-opt], [data-theme-cycle]');
     if (!el) return;
+
+    if (el.hasAttribute('data-theme-cycle')) {
+      var order = ['system', 'light', 'dark'];
+      setPref(order[(order.indexOf(pref) + 1) % order.length]);
+      return;
+    }
 
     var mode = el.getAttribute('data-theme-opt');
     if (mode) { setPref(mode); return; }
