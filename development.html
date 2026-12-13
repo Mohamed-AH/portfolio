@@ -57,7 +57,7 @@ document.documentElement.setAttribute('data-theme',r);})();
 
     <h2 class="doc-h2">At work: small scripts for work-order entry</h2>
     <p>A large part of my day-to-day work is entering work orders into JD Edwards. Many of the steps repeat the same fields from one order to the next, which takes time and makes typing mistakes easy.</p>
-    <p>To help with that, I wrote a few small scripts that run in the browser console on the JD Edwards web screens I already use. I start each one myself, under my own user access, and it fills in the repetitive fields for one step:</p>
+    <p>To help with that, I wrote a few small scripts that run in the browser console on the JD Edwards web screens I already use, using an AI coding assistant to help write them. The scripts themselves are plain JavaScript and don't connect to any AI service. I start each one myself, under my own user access, and it fills in the repetitive fields for one step:</p>
     <ul class="dv-list">
       <li><b>Work-order creation.</b> Filling in the standard header fields.</li>
       <li><b>Parts entry.</b> Entering the parts list for the order.</li>
@@ -68,6 +68,7 @@ document.documentElement.setAttribute('data-theme',r);})();
 
     <h3 class="doc-h2" style="font-size:clamp(17px,1.8vw,20px)">What it taught me</h3>
     <ul class="dv-list">
+      <li><b>AI helps most when you know the work.</b> The assistant wrote code quickly, but knowing the screens and the process is what made the scripts correct.</li>
       <li><b>Start with the repetitive part.</b> The steps that are tedious by hand are often the easiest to make more reliable.</li>
       <li><b>Keep a person in charge.</b> Running each step myself and checking the result keeps the work safe and easy to follow.</li>
       <li><b>Small pieces are easier to fix.</b> One script per step means a change on one screen affects only one script.</li>
